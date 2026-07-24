@@ -8,19 +8,50 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-outfit), var(--font-inter), sans-serif;
+  --font-mono: var(--font-inter), monospace;
+  
+  --color-primary: #A4193D;
+  --color-primary-hover: #8F1535;
+  --color-secondary: #FFDFB9;
+  --color-secondary-hover: #E6C8A6;
+  
+  /* Animations */
+  --animate-blob: blob 7s infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  
+  @keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+  }
+  
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+  }
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #09090b; /* zinc-950 */
+    --foreground: #fafafa;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Glassmorphism Utilities */
+@utility glass-panel {
+  @apply bg-zinc-900/30 backdrop-blur-xl border border-zinc-800/50 shadow-2xl;
+}
+
+@utility glass-panel-glow {
+  @apply bg-zinc-900/30 backdrop-blur-xl border border-zinc-800/50 shadow-2xl hover:border-primary/50 hover:bg-zinc-900/50 transition-all duration-500 hover:shadow-[0_0_40px_rgba(164,25,61,0.2)];
 }

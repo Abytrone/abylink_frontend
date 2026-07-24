@@ -30,6 +30,7 @@ export function useAppAuth() {
         document.cookie = "privy-authenticated=true; path=/; max-age=86400; SameSite=Lax";
         window.location.href = "/dashboard";
       },
+      getAccessToken: async () => "mock-token-123",
     };
   }
 
