@@ -71,6 +71,22 @@ export default function ProfilePage() {
             </div>
           </div>
 
+          {/* Social Stats */}
+          <div className="mt-8 grid grid-cols-3 gap-4">
+             <div className="glass-panel rounded-2xl p-6 text-center group hover:border-primary/30 transition-colors cursor-pointer">
+                <p className="text-3xl font-extrabold text-white group-hover:text-primary transition-colors">12.4k</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-zinc-500 mt-1">Followers</p>
+             </div>
+             <div className="glass-panel rounded-2xl p-6 text-center group hover:border-secondary/30 transition-colors cursor-pointer">
+                <p className="text-3xl font-extrabold text-white group-hover:text-secondary transition-colors">450</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-zinc-500 mt-1">Following</p>
+             </div>
+             <div className="glass-panel rounded-2xl p-6 text-center">
+                <p className="text-3xl font-extrabold text-primary">85.2k</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-zinc-500 mt-1">Total Views</p>
+             </div>
+          </div>
+
           <div className="mt-10 grid gap-6 sm:grid-cols-2">
             {/* Wallet Info Card */}
             <div className="glass-panel-glow rounded-3xl p-8 flex flex-col justify-between">

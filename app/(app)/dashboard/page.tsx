@@ -198,28 +198,11 @@ export default function DashboardPage() {
                     <VideoPlayer
                       src={selectedVideo.livepeer_playback_id
                         ? `https://livepeercdn.com/hls/${selectedVideo.livepeer_playback_id}/index.m3u8`
-                        : `https://ipfs.io/ipfs/${selectedVideo.storage_cid}`}
+                        : `https://gateway.pinata.cloud/ipfs/${selectedVideo.storage_cid}`}
                     />
                   </div>
                   
-                  <div className="mt-8 grid gap-4 sm:grid-cols-2 text-sm">
-                    <div className="glass-panel p-4 rounded-2xl flex items-center gap-3">
-                      <div className="p-2 rounded-lg bg-primary/10 text-primary"><Database className="h-4 w-4" /></div>
-                      <div>
-                        <p className="text-[10px] text-zinc-500 uppercase tracking-wider">Storage CID</p>
-                        <p className="font-mono text-zinc-300 mt-0.5 select-all truncate max-w-[250px]" title={selectedVideo.storage_cid}>{selectedVideo.storage_cid}</p>
-                      </div>
-                    </div>
-                    {selectedVideo.livepeer_playback_id && (
-                      <div className="glass-panel p-4 rounded-2xl flex items-center gap-3">
-                        <div className="p-2 rounded-lg bg-secondary/10 text-secondary"><Activity className="h-4 w-4" /></div>
-                        <div>
-                          <p className="text-[10px] text-zinc-500 uppercase tracking-wider">Livepeer ID</p>
-                          <p className="font-mono text-zinc-300 mt-0.5 select-all">{selectedVideo.livepeer_playback_id}</p>
-                        </div>
-                      </div>
-                    )}
-                  </div>
+                  {/* Backend Storage Details Hidden for Cleaner UI */}
                 </div>
               </div>
             </div>
@@ -298,39 +281,40 @@ export default function DashboardPage() {
                   >
                     <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-[2rem]" />
                     
-                    <div className="relative bg-zinc-950/50 rounded-[1.8rem] p-6 h-full flex flex-col border border-zinc-800/50 group-hover:border-primary/20 transition-colors">
-                      <div className="flex items-start gap-4 mb-6">
-                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-zinc-900 text-zinc-400 group-hover:bg-primary/20 group-hover:text-primary transition-colors border border-zinc-800 group-hover:border-primary/30 shadow-inner">
-                          <Play className="h-6 w-6 ml-1 fill-current opacity-80" />
+                    <div className="relative bg-zinc-950/50 rounded-[1.8rem] h-full flex flex-col border border-zinc-800/50 group-hover:border-primary/20 transition-colors overflow-hidden">
+                      {/* Thumbnail Area */}
+                      <div className="relative w-full aspect-video bg-zinc-900 border-b border-zinc-800/50 overflow-hidden">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img 
+                          src={`https://picsum.photos/seed/${vid.id}/600/340`} 
+                          alt={vid.title}
+                          className="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80" />
+                        
+                        {/* Play overlay on hover */}
+                        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                           <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/90 text-white shadow-[0_0_30px_rgba(164,25,61,0.6)] backdrop-blur-md transform scale-50 group-hover:scale-100 transition-transform duration-300">
+                             <Play className="h-8 w-8 ml-1 fill-current" />
+                           </div>
                         </div>
-                        <div className="min-w-0 flex-1 pt-1">
-                          <h3 className="font-bold text-zinc-100 truncate group-hover:text-white text-lg">
-                            {vid.title}
-                          </h3>
-                          <div className="mt-2 flex items-center gap-2">
-                             <span className="inline-flex items-center gap-1.5 rounded-full bg-green-500/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-green-400 ring-1 ring-inset ring-green-500/20">
-                               <span className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
-                               Active
-                             </span>
-                          </div>
+                        
+                        {/* Status Badge Overlaid on Thumbnail */}
+                        <div className="absolute top-4 left-4">
+                           <span className="inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-green-400 ring-1 ring-inset ring-green-500/20 backdrop-blur-md shadow-lg">
+                             <span className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
+                             Active
+                           </span>
                         </div>
                       </div>
 
-                      <div className="mt-auto space-y-3 rounded-2xl bg-black/40 p-4 text-xs text-zinc-400 border border-zinc-800/50">
-                        <div className="flex items-center gap-3">
-                          <Database className="h-4 w-4 text-zinc-500 shrink-0" />
-                          <span className="font-mono text-zinc-300 truncate" title={vid.storage_cid}>
-                            {vid.storage_cid.slice(0, 10)}...{vid.storage_cid.slice(-10)}
-                          </span>
-                        </div>
-                        {vid.livepeer_playback_id && (
-                          <div className="flex items-center gap-3">
-                            <Activity className="h-4 w-4 text-zinc-500 shrink-0" />
-                            <span className="font-mono text-zinc-300 truncate">
-                              {vid.livepeer_playback_id}
-                            </span>
-                          </div>
-                        )}
+                      {/* Content Area */}
+                      <div className="p-5 flex-1 flex flex-col">
+                        <h3 className="font-bold text-zinc-100 truncate group-hover:text-white text-lg mb-4">
+                          {vid.title}
+                        </h3>
+
+                        {/* Backend Storage Details Hidden for Cleaner UI */}
                       </div>
                     </div>
                   </div>
