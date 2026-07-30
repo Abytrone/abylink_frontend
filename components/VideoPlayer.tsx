@@ -66,11 +66,9 @@ export const VideoPlayer = ({ src, autoplay = "any", onReady }: VideoPlayerProps
 
   // Dispose of player on unmount
   useEffect(() => {
-    const player = playerRef.current;
-
     return () => {
-      if (player && !player.isDisposed()) {
-        player.dispose();
+      if (playerRef.current && !playerRef.current.isDisposed()) {
+        playerRef.current.dispose();
         playerRef.current = null;
       }
     };

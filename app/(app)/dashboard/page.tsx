@@ -21,6 +21,44 @@ export default function DashboardPage() {
   const [loadingVideos, setLoadingVideos] = useState(true);
   const [selectedVideo, setSelectedVideo] = useState<VideoRecord | null>(null);
   
+  // Playback states
+  const [playbackUrl, setPlaybackUrl] = useState<string>("");
+  const [loadingPlayback, setLoadingPlayback] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (selectedVideo) {
+      if (selectedVideo.livepeer_playback_id) {
+        setLoadingPlayback(true);
+        fetch(`https://livepeer.studio/api/playback/${selectedVideo.livepeer_playback_id}`)
+          .then(res => res.json())
+          .then(data => {
+            const sources = data?.meta?.source;
+            if (sources && Array.isArray(sources)) {
+              const hlsSource = sources.find((s: any) => s.type === 'html5/application/vnd.apple.mpegurl' || s.hrn?.includes('HLS'));
+              if (hlsSource) {
+                setPlaybackUrl(hlsSource.url);
+              } else if (sources.length > 0) {
+                setPlaybackUrl(sources[0].url);
+              } else {
+                setPlaybackUrl(`https://gateway.pinata.cloud/ipfs/${selectedVideo.storage_cid}`);
+              }
+            } else {
+              setPlaybackUrl(`https://gateway.pinata.cloud/ipfs/${selectedVideo.storage_cid}`);
+            }
+          })
+          .catch(() => {
+            setPlaybackUrl(`https://gateway.pinata.cloud/ipfs/${selectedVideo.storage_cid}`);
+          })
+          .finally(() => setLoadingPlayback(false));
+      } else {
+        setPlaybackUrl(`https://gateway.pinata.cloud/ipfs/${selectedVideo.storage_cid}`);
+        setLoadingPlayback(false);
+      }
+    } else {
+      setPlaybackUrl("");
+    }
+  }, [selectedVideo]);
+
   // Modal & form states
   const [showModal, setShowModal] = useState(false);
   const [newTitle, setNewTitle] = useState("");
@@ -194,12 +232,12 @@ export default function DashboardPage() {
                     </button>
                   </div>
                   
-                  <div className="rounded-2xl overflow-hidden ring-1 ring-white/10 shadow-2xl bg-black aspect-video relative">
-                    <VideoPlayer
-                      src={selectedVideo.livepeer_playback_id
-                        ? `https://livepeercdn.com/hls/${selectedVideo.livepeer_playback_id}/index.m3u8`
-                        : `https://gateway.pinata.cloud/ipfs/${selectedVideo.storage_cid}`}
-                    />
+                  <div className="rounded-2xl overflow-hidden ring-1 ring-white/10 shadow-2xl bg-black aspect-video relative flex items-center justify-center">
+                    {loadingPlayback || !playbackUrl ? (
+                      <Loader2 className="h-10 w-10 animate-spin text-primary" />
+                    ) : (
+                      <VideoPlayer src={playbackUrl} />
+                    )}
                   </div>
                   
                   {/* Backend Storage Details Hidden for Cleaner UI */}
